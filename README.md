@@ -10,9 +10,11 @@
 
 Sou bacharel em Matemática Industrial pela Universidade Federal do Espírito Santo (UFES). Fiz iniciação científica em modelagem matemática e métodos numéricos, com problemas da atmosfera e de difusão de massa, e fui monitor de Cálculo I.
 
-Estudo as gotículas que o mar lança no ar quando as ondas quebram. Elas têm até um milímetro e, antes de cair de volta, esfriam, evaporam e trocam CO₂ com a atmosfera. Simulo esse trajeto com equações diferenciais para saber quanto CO₂ cada gota leva para o mar e até onde dá para simplificar o modelo sem perder precisão.
+Na iniciação científica e no TCC, foi feito um estudo sobre as gotículas que o mar lança no ar quando as ondas quebram. Elas têm até um milímetro e, antes de cair de volta, esfriam, evaporam e trocam CO₂ com a atmosfera. Esse trajeto foi simulado com equações diferenciais para saber quanto CO₂ cada gota leva para o mar e até onde dá para simplificar o modelo sem perder precisão.
 
 Também me interesso por métodos computacionais, ciência de dados e computação aplicada.
+
+[Currículo Lattes](https://busca-cv-lattes.cnpq.br/curriculo/8369013349544339)
 
 <br clear="both">
 
