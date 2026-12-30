@@ -1,0 +1,45 @@
+name: Atualizar gráficos do perfil
+
+on:
+  schedule:
+    - cron: "23 7 * * *"   # todo dia, 04:23 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-graficos
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - run: pip install -r scripts/requirements.txt
+
+      - name: Desenhar com os dados públicos de hoje
+        run: python scripts/estatisticas.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Publicar só se algum desenho mudou
+        run: |
+          git add assets/
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza os gráficos do perfil"
+          git push
