@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main              # a versão mais nova, mesmo que a execução tenha esperado na fila
 
       - uses: actions/setup-python@v7
         with:
@@ -42,4 +44,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Atualiza os gráficos do perfil"
+          git pull --rebase origin main
           git push
