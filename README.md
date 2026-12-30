@@ -8,11 +8,11 @@
 
 <picture><source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="assets/gota-parada.webp" width="100%"><source media="(max-width: 767px)" srcset="assets/gota.webp" width="100%"><source media="(prefers-reduced-motion: reduce)" srcset="assets/gota-parada.webp"><img src="assets/gota.webp" width="44%" align="right" alt="Gota de água transparente com partículas em suspensão, cercada de moléculas de CO₂."></picture>
 
-Sou o Emanuel, da Matemática Industrial da UFES.
+Sou bacharel em Matemática Industrial pela Universidade Federal do Espírito Santo (UFES). Fiz iniciação científica em modelagem matemática e métodos numéricos, com problemas da atmosfera e de difusão de massa, e fui monitor de Cálculo I.
 
-Uso equações diferenciais e Python para entender o que acontece entre o mar e o ar: como uma gotícula de espuma marinha troca CO₂ com a atmosfera.
+Estudo as gotículas que o mar lança no ar quando as ondas quebram. Elas têm até um milímetro e, antes de cair de volta, esfriam, evaporam e trocam CO₂ com a atmosfera. Simulo esse trajeto com equações diferenciais para saber quanto CO₂ cada gota leva para o mar e até onde dá para simplificar o modelo sem perder precisão.
 
-Agora também olho para o clima.
+Também me interesso por métodos computacionais, ciência de dados e computação aplicada.
 
 <br clear="both">
 
