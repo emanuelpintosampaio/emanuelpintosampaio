@@ -6,8 +6,6 @@
 
 <picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/titulos/sobre-celular-claro.svg"><source media="(max-width: 767px)" srcset="assets/titulos/sobre-celular.svg"><source media="(prefers-color-scheme: light)" srcset="assets/titulos/sobre-claro.svg"><img src="assets/titulos/sobre.svg" width="100%" alt="Sobre"></picture>
 
-<picture><source media="(max-width: 767px) and (prefers-reduced-motion: reduce)" srcset="assets/gota-parada.webp" width="100%"><source media="(max-width: 767px)" srcset="assets/gota.webp" width="100%"><source media="(prefers-reduced-motion: reduce)" srcset="assets/gota-parada.webp"><img src="assets/gota.webp" width="44%" align="right" alt="Gota de água transparente com partículas em suspensão, cercada de moléculas de CO₂."></picture>
-
 Sou bacharel em Matemática Industrial pela Universidade Federal do Espírito Santo (UFES). Fiz iniciação científica em modelagem matemática e métodos numéricos, com problemas da atmosfera e de difusão de massa, e fui monitor de Cálculo I.
 
 Na iniciação científica e no TCC, foi feito um estudo sobre as gotículas que o mar lança no ar quando as ondas quebram. Elas têm até um milímetro e, antes de cair de volta, esfriam, evaporam e trocam CO₂ com a atmosfera. Esse trajeto foi simulado com equações diferenciais para saber quanto CO₂ cada gota leva para o mar e até onde dá para simplificar o modelo sem perder precisão.
@@ -15,8 +13,6 @@ Na iniciação científica e no TCC, foi feito um estudo sobre as gotículas que
 Também me interesso por métodos computacionais, ciência de dados e computação aplicada.
 
 [Currículo Lattes](https://busca-cv-lattes.cnpq.br/curriculo/8369013349544339)
-
-<br clear="both">
 
 <picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/titulos/projetos-celular-claro.svg"><source media="(max-width: 767px)" srcset="assets/titulos/projetos-celular.svg"><source media="(prefers-color-scheme: light)" srcset="assets/titulos/projetos-claro.svg"><img src="assets/titulos/projetos.svg" width="100%" alt="Projetos"></picture>
 

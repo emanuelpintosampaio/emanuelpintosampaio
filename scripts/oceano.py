@@ -483,13 +483,13 @@ class Memoria(ct.Structure):
                 ("p", ct.c_uint32)]
 
 
-def webp(rgba, qualidade, sns=80, exato=0):
+def webp(rgba, qualidade, sns=80):
     """Um quadro RGBA em WebP com perdas (arquivo completo, em bytes)."""
     lib = ct.CDLL("libwebp.so.7")
     h, w = rgba.shape[:2]
     cfg, pic, mem = Config(), Picture(), Memoria()
     assert lib.WebPConfigInitInternal(ct.byref(cfg), 0, ct.c_float(qualidade), 0x020F)
-    cfg.method, cfg.use_sharp_yuv, cfg.sns_strength, cfg.exact = 6, 1, sns, exato
+    cfg.method, cfg.use_sharp_yuv, cfg.sns_strength = 6, 1, sns
     assert lib.WebPPictureInitInternal(ct.byref(pic), 0x020F)
     pic.use_argb, pic.width, pic.height = 1, w, h
     lib.WebPMemoryWriterInit(ct.byref(mem))
@@ -508,12 +508,11 @@ def bloco(nome, dados):
     return nome + struct.pack("<I", len(dados)) + dados + b"\0" * (len(dados) % 2)
 
 
-def anima(quadros, pool, qualidade, primeira=60, exato=0):
+def anima(quadros, pool, qualidade, primeira=60):
     """WebP animado em loop infinito.
 
     Os blocos de 16 x 16 que nunca mudam (texto, céu, cantos) só existem no primeiro
     quadro, em qualidade maior; nos outros são transparentes. O texto não cintila.
-    exato=1 guarda a cor sob a transparência: evita contornos em fundos que não são pretos.
     """
     h, w = quadros[0].shape[:2]
     minimo, maximo = np.minimum.reduce(quadros), np.maximum.reduce(quadros)
@@ -521,9 +520,8 @@ def anima(quadros, pool, qualidade, primeira=60, exato=0):
     muda = np.pad(muda, ((0, -h % 16), (0, -w % 16)))
     muda = muda.reshape(muda.shape[0] // 16, 16, -1, 16).any((1, 3))
     muda = np.kron(muda, np.ones((16, 16), bool))[:h, :w] & (quadros[0][..., 3] == 255)
-    resto = [np.dstack([q[..., :3] * (muda | bool(exato))[..., None], muda * np.uint8(255)])
-             for q in quadros[1:]]
-    arquivos = pool.starmap(webp, [(quadros[0], primeira)] + [(q, qualidade, 80, exato) for q in resto], 1)
+    resto = [np.dstack([q[..., :3] * muda[..., None], muda * np.uint8(255)]) for q in quadros[1:]]
+    arquivos = pool.starmap(webp, [(quadros[0], primeira)] + [(q, qualidade) for q in resto], 1)
 
     tamanho = (w - 1).to_bytes(3, "little") + (h - 1).to_bytes(3, "little")
     corpo = bloco(b"VP8X", bytes([0x12, 0, 0, 0]) + tamanho) + bloco(b"ANIM", bytes(6))
