@@ -28,6 +28,6 @@ Também me interesso por métodos computacionais, ciência de dados e computaç�
 
 <picture><source media="(max-width: 767px) and (prefers-color-scheme: light)" srcset="assets/titulos/atividade-celular-claro.svg"><source media="(max-width: 767px)" srcset="assets/titulos/atividade-celular.svg"><source media="(prefers-color-scheme: light)" srcset="assets/titulos/atividade-claro.svg"><img src="assets/titulos/atividade.svg" width="100%" alt="Atividade"></picture>
 
-<picture><source media="(max-width: 767px)" srcset="assets/atividade-celular.svg"><img src="assets/atividade.svg" width="100%" alt="Contribuições do último ano desenhadas como uma onda: quanto mais alta, mais atividade na semana."></picture>
+<picture><source media="(max-width: 767px)" srcset="assets/difusao-celular.svg"><img src="assets/difusao.svg" width="100%" alt="Calendário de contribuições do último ano se espalhando como gotas pela equação da difusão."></picture>
 
 <img src="assets/fechamento.svg" width="100%" alt="Perfis de ondas empilhados, em linhas azuis que se desfazem em pontos no preto.">

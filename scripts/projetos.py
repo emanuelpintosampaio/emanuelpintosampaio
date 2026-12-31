@@ -279,11 +279,6 @@ def clima():
 
 
 # --------------------------------------------------------------------------- títulos de seção
-def fourier(x: float, termos: int) -> float:
-    """Soma parcial da onda quadrada."""
-    return 4 / math.pi * sum(math.sin((2 * k + 1) * x) / (2 * k + 1) for k in range(termos))
-
-
 # nome: (assunto, função de u em [0, 1] e do número de ondas n, com valores em [-1, 1],
 #        ondas no computador, ondas no celular, u do ponto marcado)
 TITULOS = {
@@ -291,30 +286,47 @@ TITULOS = {
               8.3, 5, lambda n: 1 / n),
     "Projetos": ("uma curva logística", lambda u, n: 2 / (1 + math.exp(-n * (u - .5))) - 1,
                  26, 16, lambda n: .5),
-    # a cada período entram mais termos da soma
-    "Atividade": ("uma soma de Fourier que vira onda quadrada",
-                  lambda u, n: .62 * fourier(2 * math.pi * n * u, 1 + int(n * u) ** 2),
-                  7.9, 3.9, None),
 }
 
 
-def titulos():
-    """Título e um fio de separação que é o gráfico de uma função ligada ao assunto."""
+def titulo(nome, assunto, f, ondas=0, ondas_cel=0, marca=None, agua=False) -> dict[str, str]:
+    """Título e um fio de separação que é o gráfico de uma função ligada ao assunto.
+
+    Devolve {arquivo: svg}: computador e celular, tema escuro e claro. agua=True enche o
+    gráfico até a base e põe um ponto percorrendo a curva.
+    """
+    prontos = {}
     temas = (("", TINTA, CIANO, ESPUMA), ("-claro", "#0B1220", AZUL, AZUL))
-    for nome, (assunto, f, ondas, ondas_cel, marca) in TITULOS.items():
-        for celular in (False, True):
-            larg, alt, tam, base, eixo, amp, esp, n = (
-                (MEIA, 56, 36, 41, 29, 16, 2.2, ondas_cel) if celular else (LARGURA, 70, 38, 48, 37, 19, 1.5, ondas))
-            xa = largura(nome, tam, "titulo") + (18 if celular else 24)
-            for sufixo, tinta, traco, realce in temas:
-                corpo, xb = texto(nome, 0, base, tam, tinta, "titulo"), larg - 5
-                d = caminho([(xa + (xb - xa) * i / 900, eixo - amp * f(i / 900, n)) for i in range(901)])
-                corpo += curva(d, traco, esp, 'stroke-linejoin="round" stroke-linecap="round"')
-                if marca:
-                    u = marca(n)
-                    corpo += ponto(xa + (xb - xa) * u, eixo - amp * f(u, n), 4.6 if celular else 3.6, realce)
-                salvar(f"titulos/{nome.lower()}{'-celular' if celular else ''}{sufixo}.svg",
-                       svg(larg, alt, corpo, nome, f"{nome}, com o gráfico de {assunto}.", painel=False))
+    for celular in (False, True):
+        larg, alt, tam, base, eixo, amp, esp, n = (
+            (MEIA, 56, 36, 41, 29, 16, 2.2, ondas_cel) if celular else (LARGURA, 70, 38, 48, 37, 19, 1.5, ondas))
+        xa, xb = largura(nome, tam, "titulo") + (18 if celular else 24), larg - 5
+        raio = 4.6 if celular else 3.6
+        pontos = [(xa + (xb - xa) * i / 900, eixo - amp * f(i / 900, n)) for i in range(901)]
+        for sufixo, tinta, traco, realce in temas:
+            corpo, d, defs, estilo = texto(nome, 0, base, tam, tinta, "titulo"), caminho(pontos), "", ""
+            if agua:
+                fundo = max(y for _, y in pontos)
+                corpo += f'<path d="{d}V{fundo:.1f}H{xa:.1f}Z" fill="url(#agua)"/>'
+                defs, estilo = degrade("agua", .9, .1), "@media (prefers-reduced-motion:reduce){.ponto{display:none}}"
+            corpo += curva(d, traco, esp, 'id="fio" stroke-linejoin="round" stroke-linecap="round"' if agua
+                           else 'stroke-linejoin="round" stroke-linecap="round"')
+            if agua:
+                corpo += (f'<circle class="ponto" r="{raio}" fill="{realce}"><animateMotion dur="16s" '
+                          'repeatCount="indefinite"><mpath href="#fio"/></animateMotion></circle>')
+            elif marca:
+                u = marca(n)
+                corpo += ponto(xa + (xb - xa) * u, eixo - amp * f(u, n), raio, realce)
+            prontos[f"titulos/{nome.lower()}{'-celular' if celular else ''}{sufixo}.svg"] = svg(
+                larg, alt, corpo, nome, f"{nome}, com o gráfico de {assunto}.", estilo, defs, painel=False)
+    return prontos
+
+
+def titulos():
+    """O título Atividade usa dados do dia e sai de estatisticas.py."""
+    for nome, tema in TITULOS.items():
+        for arquivo, conteudo in titulo(nome, *tema).items():
+            salvar(arquivo, conteudo)
 
 
 if __name__ == "__main__":
